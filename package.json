@@ -25,7 +25,18 @@
     "@biomejs/biome": "^2.6.3",
     "npm-auto-version": "^1.0.0"
   },
-  "packageManager": "pnpm@9.11.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.29.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.0",
+      "onFail": "download"
+    }
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
