@@ -19,27 +19,21 @@ jobs:
 
     environment:
       name: NPM Registry
-      url: https://www.npmjs.com/package/prisma-json-types-generator
+      url: https://www.npmjs.com/package/@arthurfiorette/biomejs-config
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
           persist-credentials: false
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup node and restore cached dependencies
-        uses: actions/setup-node@v5
+        uses: pnpm/setup@v3
         with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
-
-      - name: Install packages
-        run: pnpm install --frozen-lockfile
+          cache: true
+          install: true
 
       - name: Update versions
         run: |
@@ -60,6 +54,5 @@ jobs:
           branch: ${{ github.ref }}
           tags: true
 
-      # OIDC authentication needs npm 11.5.1 or newer, which Node 20 does not ship
-      - name: Publish to NPM
-        run: npx --yes npm@latest publish --access public
+      - name: Publish to NPM # OIDC authentication
+        run: pnpm publish --access public --no-git-checks
