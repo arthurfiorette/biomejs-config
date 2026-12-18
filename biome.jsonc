@@ -37,6 +37,13 @@
     }
   },
 
+  // Frontmatter containing blank lines is parsed as prose and loses its indentation
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+
   // Some configuration files allows comments
   "json": {
     "parser": {
